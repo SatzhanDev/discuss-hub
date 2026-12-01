@@ -1,0 +1,18 @@
+# SQLite database and its temporary files
+forum.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Compiled binaries
+/server
+/discuss-hub
+*.exe
+
+# Test and coverage output
+*.test
+*.out
+
+# OS / editor junk
+.DS_Store
+.idea/
