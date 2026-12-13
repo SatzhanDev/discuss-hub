@@ -1,6 +1,7 @@
 package db
 
 import (
+	"context"
 	"path/filepath"
 	"testing"
 )
@@ -98,5 +99,20 @@ func mustExec(t *testing.T, d *DB, query string) {
 	t.Helper()
 	if _, err := d.conn.Exec(query); err != nil {
 		t.Fatalf("exec %q: %v", query, err)
+	}
+}
+
+func TestListCategories(t *testing.T) {
+	d := newTestDB(t)
+
+	got, err := d.ListCategories(context.Background())
+	if err != nil {
+		t.Fatalf("ListCategories: %v", err)
+	}
+	if len(got) != 5 {
+		t.Fatalf("got %d categories, want 5", len(got))
+	}
+	if got[0].Name != "Go" || got[0].ID == 0 {
+		t.Errorf("first category = %+v, want Go with non-zero ID", got[0])
 	}
 }

@@ -1,0 +1,31 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{template "title" .}} · discuss-hub</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <a href="/" class="logo">discuss-hub</a>
+    <nav class="nav">
+        {{if .CurrentUser}}
+        <span>{{.CurrentUser.Username}}</span>
+        <form method="post" action="/logout">
+          <button class="btn" type="submit">Logout</button>
+        </form>
+      {{else}}
+        <a class="btn" href="/login">Login</a>
+        <a class="btn" href="/register">Register</a>
+      {{end}}
+    </nav>
+</header>
+
+  <main class="container">
+    {{template "content" .}}
+  </main>
+</body>
+</html>
+{{end}}

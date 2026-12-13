@@ -1,9 +1,11 @@
 package main
 
 import (
-	"discuss-hub/internal/db"
 	"log"
 	"net/http"
+
+	"discuss-hub/internal/db"
+	"discuss-hub/internal/handlers"
 )
 
 func main() {
@@ -13,16 +15,15 @@ func main() {
 	}
 	defer database.Close()
 
-	mux := http.NewServeMux()
-
-	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("discuss-hub is alive"))
-	})
+	app, err := handlers.New(database, "templates", "static")
+	if err != nil {
+		log.Fatalf("Handlers init failed: %v", err)
+	}
 
 	addr := ":8080"
 	log.Printf("Starting server on http://localhost%s", addr)
 
-	if err := http.ListenAndServe(addr, mux); err != nil {
+	if err := http.ListenAndServe(addr, app); err != nil {
 		log.Fatalf("Server failed to start: %v", err)
 	}
 }

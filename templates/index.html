@@ -1,0 +1,15 @@
+{{define "title"}}Home{{end}}
+
+{{define "content"}}
+<h1>Latest posts</h1>
+
+<nav class="categories">
+  {{range .Categories}}
+    <a class="chip" href="/?category={{.ID}}">{{.Name}}</a>
+  {{else}}
+    <p class="muted">No categories yet.</p>
+  {{end}}
+</nav>
+
+<p class="muted">Posts will appear here in next iterations.</p>
+{{end}}

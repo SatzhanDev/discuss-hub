@@ -1,0 +1,10 @@
+{{define "title"}}{{.Status}} {{.StatusText}}{{end}}
+
+{{define "content"}}
+<section class="error-page">
+  <p class="error-code">{{.Status}}</p>
+  <h1>{{.StatusText}}</h1>
+  {{if .Message}}<p>{{.Message}}</p>{{end}}
+  <a class="btn" href="/">Back to home</a>
+</section>
+{{end}}

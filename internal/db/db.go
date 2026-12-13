@@ -2,6 +2,7 @@
 package db
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 
@@ -11,6 +12,12 @@ import (
 // DB wraps the connection pool so that only this package can run SQL.
 type DB struct {
 	conn *sql.DB
+}
+
+// Category is a topic that posts can be tagged with.
+type Category struct {
+	ID   int64
+	Name string
 }
 
 const schema = `
@@ -113,4 +120,27 @@ func Open(path string) (*DB, error) {
 // Close releases the connection pool.
 func (d *DB) Close() error {
 	return d.conn.Close()
+}
+
+// ListCategories returns all categories in the order they were created.
+func (d *DB) ListCategories(ctx context.Context) ([]Category, error) {
+	rows, err := d.conn.QueryContext(ctx, "SELECT id, name FROM categories ORDER BY id")
+	if err != nil {
+		return nil, fmt.Errorf("query categories: %w", err)
+	}
+	defer rows.Close()
+
+	var categories []Category
+	for rows.Next() {
+		var c Category
+		if err := rows.Scan(&c.ID, &c.Name); err != nil {
+			return nil, fmt.Errorf("scan category: %w", err)
+		}
+		categories = append(categories, c)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("iterate categories: %w", err)
+	}
+
+	return categories, nil
 }
